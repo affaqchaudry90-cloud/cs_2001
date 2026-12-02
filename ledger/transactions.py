@@ -254,7 +254,9 @@ class TransactionLog:
             return list(self.between(day, day))
         if isinstance(day, slice):
             # log[3:5] means "days 3 to 5"; Python passes a slice with .start and .stop
-            return list(self.between(day.start, day.stop))
+            start = day.start if day.start is not None else 1
+            stop = day.stop if day.stop is not None else max((tx.day for tx in self._entries), default=0)
+            return list(self.between(start, stop))
         raise TypeError(f"log index must be int or slice, got {type(day).__name__}")
 
     def __len__(self) -> int:

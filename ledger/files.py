@@ -107,6 +107,7 @@ def write_statement(path: str, statement: Statement) -> None:
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         content = "\n".join(statement.report_lines()) + "\n"
-        target.write_text(content, encoding="utf-8")
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(content)
     except OSError as exc:
         raise ConfigError(f"could not write statement to {path}: {exc}") from exc

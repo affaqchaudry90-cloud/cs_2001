@@ -219,6 +219,7 @@ class Simulation:
                             reason="monthly maintenance fee",
                         )
                     )
+        AuditReport(self._bank, self._monitor, self._fraudsters).check_invariant()
 
     def days(self) -> Iterator[int]:
         """Yield banking day numbers from 1 through self._days."""

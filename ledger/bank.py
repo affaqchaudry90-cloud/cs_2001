@@ -250,9 +250,11 @@ class Bank:
             if count_stats:
                 self._rollbacks += 1
             raise
-
-        if count_stats:
-            self._transfers_done += 1
+        else:
+            if count_stats:
+                self._transfers_done += 1
+        finally:
+            assert src.balance >= Money(0) and dst.balance >= Money(0)
 
     def execute(self, tx: Transaction) -> bool:
         """Apply a transaction, logging success or rejection."""
